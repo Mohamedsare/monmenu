@@ -69,7 +69,7 @@ export function Commander({ slug, ville, plats, blocage: blocageInitial }: { slu
     <form noValidate onSubmit={(x) => { x.preventDefault(); envoyer(); }}>
       <header className="retour"><a className="rond" href={`/${slug}/panier`} aria-label="Retour au panier"><ArrowLeft className="ic" /></a><h1>Où livrer ?</h1></header>
       <main className="etroit">
-        {blocage && <div className="note mb-[18px]" role="alert"><Clock className="ic" /><span><b>Commandes fermées</b><br />{blocage}</span></div>}
+        {blocage && <div className="note mb-4.5" role="alert"><Clock className="ic" /><span><b>Commandes fermées</b><br />{blocage}</span></div>}
         <Champ label="Nom complet" name="nom" autoComplete="name" placeholder="Prénom et nom" maxLength={80} value={d.nom} erreur={e.nom} onChange={(x) => saisir({ nom: x.target.value })} />
         <ChampTelephone value={d.telephone} erreur={e.telephone} onChange={(telephone) => saisir({ telephone })} />
         <Champ label="Quartier" name="quartier" autoComplete="address-level3" placeholder="Exemple : Karpala" maxLength={80} value={d.quartier} erreur={e.quartier} onChange={(x) => saisir({ quartier: x.target.value })} />
@@ -85,7 +85,7 @@ export function Commander({ slug, ville, plats, blocage: blocageInitial }: { slu
           {!pos && etat !== "refusee" && <span className="pt mu">Le livreur viendra directement chez vous. Votre téléphone va demander votre accord. <a className="underline" href="/confidentialite">À quoi elle sert</a></span>}
           {pos && etat !== "refusee" && <span className="pt mu">Pas tout à fait là ? Déplacez le point sur la carte.</span>}
           {imprecise && etat !== "recherche" && <div className="note"><TriangleAlert className="ic" /><span><b>La position est approximative</b><br />Vérifiez que le point est bien sur votre porte.
-            <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-2.5 font-semibold"><input type="checkbox" className="h-[22px] w-[22px] flex-none accent-bissap" checked={pos.confirme} onChange={(x) => setPos({ ...pos, confirme: x.target.checked })} />Le point est au bon endroit</label></span></div>}
+            <label className="mt-2 flex min-h-[44px] cursor-pointer items-center gap-2.5 font-semibold"><input type="checkbox" className="h-5.5 w-5.5 flex-none accent-bissap" checked={pos.confirme} onChange={(x) => setPos({ ...pos, confirme: x.target.checked })} />Le point est au bon endroit</label></span></div>}
         </div>
         <div className="note"><Banknote className="ic" /><span><b>Paiement à la livraison</b><br />Préparez {francs(total)} pour les plats.</span></div>
         {manquants && <div className="note ko mt-3" role="alert"><TriangleAlert className="ic" /><span><b>{manquants.noms.join(", ")} : plus disponible</b><br />Retirez {manquants.noms.length > 1 ? "ces plats" : "ce plat"} pour envoyer le reste de la commande.<br />

@@ -23,7 +23,7 @@ export function EtatSuivi({ jeton, initial }: { jeton: string; initial: Suivi })
     <>
       <header className="retour"><a className="rond" href={`/${r.slug}`} aria-label="Retour au menu"><ArrowLeft className="ic" /></a><h1>Votre commande</h1></header>
       <main className="etroit pb-12!">
-        <div className="rang mb-[26px]"><div><p className="mu">Votre code</p><span className="code text-[2.25rem]!">{s.code}</span></div><span className={`st ${STATUTS[s.statut].classe}`} role="status">{STATUTS[s.statut].nom}</span></div>
+        <div className="rang mb-6.5"><div><p className="mu">Votre code</p><span className="code text-[2.25rem]!">{s.code}</span></div><span className={`st ${STATUTS[s.statut].classe}`} role="status">{STATUTS[s.statut].nom}</span></div>
         {s.statut === "annulee" ? <div className="note ko mb-6"><CircleX className="ic" /><span><b>{r.nom} a annulé cette commande</b><br />Motif : {s.motif}{s.annulee && <><br />{heure(s.annulee)}</>}</span></div>
           : <ul className="etapes">
             <li className={etape === 0 ? "ici" : "fait"}><b>Commande reçue</b><p className="mu">{heure(s.recue)}{etape === 0 && `, ${r.nom} va la préparer`}</p></li>

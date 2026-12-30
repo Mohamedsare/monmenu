@@ -7,7 +7,7 @@ import { toast } from "@/components/toast";
 async function dessiner(nom: string, lien: string, court: string) {
   const QR = (await import("qrcode")).default;
   const [W, H] = [1240, 1754], c = document.createElement("canvas"); c.width = W; c.height = H;
-  const x = c.getContext("2d")!, titre = getComputedStyle(document.documentElement).getPropertyValue("--police-titre"), texte = getComputedStyle(document.documentElement).getPropertyValue("--police-texte");
+  const x = c.getContext("2d")!, titre = getComputedStyle(document.documentElement).getPropertyValue("--titre"), texte = getComputedStyle(document.documentElement).getPropertyValue("--texte");
   await Promise.all([document.fonts.load(`800 90px ${titre}`), document.fonts.load(`600 40px ${texte}`)]);
   const ecrire = (t: string, y: number, taille: number, police: string, poids: number, couleur: string) => {
     let s = taille; x.fillStyle = couleur; x.textAlign = "center";

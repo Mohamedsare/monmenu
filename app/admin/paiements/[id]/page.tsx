@@ -24,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return <>
     <div className="titre"><Retour href="/admin/paiements" titre={r.nom} /><span className={`st ${ETAT[p.statut][0]}`}>{ETAT[p.statut][1]}</span></div>
     <div className="max-w-[620px]">
-      <section className="bloc"><p className="mu">ID de la transaction</p><p className="mb-[14px] font-titre text-[1.375rem] font-bold wrap-anywhere">{p.transaction_id}</p>
+      <section className="bloc"><p className="mu">ID de la transaction</p><p className="mb-3.5 font-titre text-[1.375rem] font-bold wrap-anywhere">{p.transaction_id}</p>
         <div className="tot"><span>Montant attendu</span><b className="num">{francs(p.montant)}</b></div><div className="tot"><span>Formule</span><b>{FORMULES[p.formule]}</b></div><div className="tot"><span>Numéro du restaurant</span><b className="num">{telephone(r.telephone)}</b></div>
         {fin && <div className="tot"><span>Actif jusqu’au</span><b>{dateLongue(fin)}</b></div>}{p.motif_refus && <div className="tot"><span>Motif du refus</span><b className="text-right wrap-anywhere">{p.motif_refus}</b></div>}</section>
       {p.statut === "attente" && <><div className="note mb-4"><MessageSquareText className="ic" /><span>Retrouvez cet ID et ce montant dans vos SMS Orange Money avant de valider.</span></div><Decision id={p.id} restaurant={r.id} /></>}

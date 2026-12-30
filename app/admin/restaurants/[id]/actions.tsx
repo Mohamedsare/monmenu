@@ -15,7 +15,7 @@ export function Offrir({ id, nom }: { id: string; nom: string }) {
   const n = Number(j);
   return <><button className="btn sec plein mt-3" onClick={() => setOuvert(true)}>Offrir des jours</button>
     {ouvert && <Dialogue titre="Offrir des jours" fermer={() => setOuvert(false)}><p className="mu mb-3">Ils s’ajoutent aux jours restants de {nom}.</p>
-      <div className="mb-4 flex flex-wrap gap-2">{["3", "7", "15", "30"].map((x) => <button key={x} type="button" className={j === x ? "repere on min-h-11" : "repere min-h-11"} aria-pressed={j === x} onClick={() => setJ(x)}>{x} jours</button>)}</div>
+      <div className="mb-4 flex flex-wrap gap-2">{["3", "7", "15", "30"].map((x) => <button key={x} type="button" className={j === x ? "repere on min-h-[44px]" : "repere min-h-[44px]"} aria-pressed={j === x} onClick={() => setJ(x)}>{x} jours</button>)}</div>
       <form onSubmit={(e) => { e.preventDefault(); envoyer(() => offrirJours(id, n), () => { setOuvert(false); toast(`${n} jour${n > 1 ? "s" : ""} offert${n > 1 ? "s" : ""}`); }); }}>
         <Champ label="Nombre de jours" inputMode="numeric" value={j} onChange={(e) => setJ(e.target.value.replace(/\D/g, "").slice(0, 3))} /><button className="btn plein" disabled={envoi || n < 1 || n > 366}>{envoi ? "Un instant…" : `Offrir ${n || 0} jour${n > 1 ? "s" : ""}`}</button></form></Dialogue>}</>;
 }

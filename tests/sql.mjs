@@ -34,6 +34,9 @@ try {
   const p1 = await un("insert into plats (restaurant_id, nom, prix) values ($1,'Riz',2000) returning id", [ra]);
   const p2 = await un("insert into plats (restaurant_id, nom, prix, categorie) values ($1,'Jus',500,'boisson') returning id", [ra]);
   test("publier 2 plats", (await un("select publier_menu($1)", [[p1, p2]])) === 2);
+  test("plats visibles sur MonMenu par défaut", (await un("select vitrine from restaurants where id=$1", [ra])) === true);
+  // A reste masqué pour toute la suite : son lien doit continuer à prendre des commandes.
+  test("A masque ses plats", (await un("update restaurants set vitrine=false where id=$1 returning vitrine", [ra])) === false);
   await role("authenticated", B);
   const pb = await un("insert into plats (restaurant_id, nom, prix) values ($1,'Poulet',3000) returning id", [rb]);
   test("B ne publie pas les plats de A", (await un("select publier_menu($1)", [[p1]])) === 0);
@@ -41,6 +44,7 @@ try {
   test("B ne lit pas le menu de A", (await un("select count(*) from menu_du_jour where restaurant_id=$1", [ra])) === "0");
   test("B ne lit pas le restaurant A", (await un("select count(*) from restaurants where id=$1", [ra])) === "0");
   await refuse("B ne modifie pas un plat de A", "RIEN", "update plats set prix=1 where id=$1", [p1]);
+  await refuse("B ne change pas la visibilité de A", "RIEN", "update restaurants set vitrine=true where id=$1", [ra]);
   await refuse("B n'ajoute pas chez A", "42501", "insert into plats (restaurant_id, nom, prix) values ($1,'Faux',1)", [ra]);
   await refuse("B ne donne pas son plat à A", "42501", "update plats set restaurant_id=$1 where id=$2", [ra, pb]);
   await refuse("B ne supprime pas de plat", "42501", "delete from plats where id=$1", [pb]);

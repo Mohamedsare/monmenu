@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Messages } from "@/components/toast";
 import { site } from "@/lib/format";
-import { texte, titre } from "./polices";
+import { police } from "./polices";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 
 export default function Racine({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr" className={`${titre.variable} ${texte.variable}`}>
+    <html lang="fr" className={police.variable}>
       <body>{children}<Messages /></body>
     </html>
   );

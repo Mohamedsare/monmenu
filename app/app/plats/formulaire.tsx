@@ -33,7 +33,7 @@ export function FormulairePlat({ restaurant, plat, auMenu }: { restaurant: strin
         <Champ label="Prix en FCFA" inputMode="numeric" placeholder="2 000" value={d.prix.replace(/\s/g, "").replace(/\B(?=(\d{3})+$)/g, " ")} erreur={e.prix} onChange={(x) => setD({ ...d, prix: x.target.value.replace(/\D/g, "").slice(0, 7) })} />
         <div className="champ"><label htmlFor="ca">Catégorie</label><select id="ca" value={d.categorie} onChange={(x) => setD({ ...d, categorie: x.target.value as Categorie })}>{CATEGORIES.map((c) => <option key={c.v} value={c.v}>{c.nom}</option>)}</select></div>
         <div className={e.description ? "champ err" : "champ"}><label htmlFor="de">Description (facultatif)</label><textarea id="de" maxLength={300} placeholder="Ce qu’il y a dans l’assiette" value={d.description} onChange={(x) => setD({ ...d, description: x.target.value })} /></div>
-        <label className="rang min-h-11 cursor-pointer"><b>{plat ? "Au menu d’aujourd’hui" : "Ajouter au menu d’aujourd’hui"}</b><input className="inter" type="checkbox" role="switch" checked={d.au_menu} onChange={(x) => setD({ ...d, au_menu: x.target.checked })} /></label>
+        <label className="rang min-h-[44px] cursor-pointer"><b>{plat ? "Au menu d’aujourd’hui" : "Ajouter au menu d’aujourd’hui"}</b><input className="inter" type="checkbox" role="switch" checked={d.au_menu} onChange={(x) => setD({ ...d, au_menu: x.target.checked })} /></label>
       </section>
       <button className="btn plein" disabled={envoi}>{envoi ? "Enregistrement…" : "Enregistrer le plat"}</button>
       {plat && <button type="button" className="btn danger plein mt-1" onClick={() => setEffacer(true)}>Supprimer ce plat</button>}

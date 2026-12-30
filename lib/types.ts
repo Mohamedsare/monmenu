@@ -5,7 +5,7 @@ export type StatutPaiement = "attente" | "valide" | "refuse";
 
 export type Restaurant = {
   id: string; proprietaire_id: string; nom: string; slug: string; telephone: string; ville: string; quartier: string;
-  logo_url: string | null; ouverture: string; fermeture: string; prend_commandes: boolean; suspendu: boolean;
+  logo_url: string | null; ouverture: string; fermeture: string; prend_commandes: boolean; vitrine: boolean; suspendu: boolean;
   formule: Formule; acces_jusqu_au: string; created_at: string;
 };
 export type Plat = {

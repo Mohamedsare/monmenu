@@ -14,13 +14,14 @@ Il faut Node.js 22 ou plus.
 
 ## Installer la base
 
-Dans l'éditeur SQL de Supabase, exécuter une seule fois et dans l'ordre les trois fichiers de `supabase/migrations/` :
+Dans l'éditeur SQL de Supabase, exécuter une seule fois et dans l'ordre les quatre fichiers de `supabase/migrations/` :
 
 | Fichier | Contenu |
 |---|---|
 | `0001_schema.sql` | Le SQL du cahier des charges, sans changement |
 | `0002_supabase.sql` | Temps réel et stockage des photos |
 | `0003_complements.sql` | Publication du menu, statistiques, limites par IP, mot de passe oublié, purge à 90 jours |
+| `0004_vitrine.sql` | Choix du restaurant : montrer ou non ses plats sur la page « Plats du jour » |
 
 Ensuite, dans Authentication :
 
@@ -47,7 +48,7 @@ Sur Vercel : importer le dépôt, puis ajouter les cinq variables de `.env.examp
 Ils tournent sur un Supabase local (Docker), jamais sur la vraie base.
 
 1. `npm run db:local`, puis mettre dans le terminal les variables affichées par `npx supabase status -o env`
-2. `npm run test:sql` : 81 contrôles de la base
+2. `npm run test:sql` : 84 contrôles de la base
 3. `npm run build`, puis `npm run test:e2e` : parcours complets et tous les écrans à 320, 390, 820 et 1366 px
 4. `node tests/performance.mjs http://localhost:3000/<lien>` : temps d'affichage et poids de la page de menu
 
@@ -55,3 +56,4 @@ Ils tournent sur un Supabase local (Docker), jamais sur la vraie base.
 
 - Les 10 commandes par heure et par adresse IP viennent du cahier des charges. Sur mobile, beaucoup de clients peuvent partager la même adresse IP. Si des commandes sont refusées à tort, augmentez ce nombre dans `app/api/commandes/route.ts`.
 - Le menu est lié à la date : à minuit, il se vide. Un restaurant ouvert après minuit doit publier le menu du nouveau jour.
+- La page `/plats-du-jour` et la section « Au menu aujourd’hui » de l’accueil montrent les menus publiés par tous les restaurants actifs. Les plats épuisés et les restaurants suspendus ou expirés n’y sont pas. Chaque restaurant peut se retirer dans ses réglages (« Montrer mes plats sur MonMenu », actif par défaut) ; son propre lien continue de marcher.

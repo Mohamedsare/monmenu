@@ -25,7 +25,7 @@ export function DemandeMotif({ titre, aide, choix, bouton, fermer, valider }: {
     <Dialogue titre={titre} fermer={fermer}>
       <p className="mu mb-3">{aide}</p>
       <div className="mb-4 grid gap-2">
-        {choix.map((c) => <button key={c} type="button" className={motif === c ? "repere on min-h-11" : "repere min-h-11"} aria-pressed={motif === c} onClick={() => setMotif(c)}>{c}</button>)}
+        {choix.map((c) => <button key={c} type="button" className={motif === c ? "repere on min-h-[44px]" : "repere min-h-[44px]"} aria-pressed={motif === c} onClick={() => setMotif(c)}>{c}</button>)}
       </div>
       <form onSubmit={async (e) => { e.preventDefault(); if (motif.trim().length < 2 || envoi) return; setEnvoi(true); await valider(motif.trim()); setEnvoi(false); }}>
         <div className="champ"><label htmlFor={id}>Motif</label>

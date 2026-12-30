@@ -13,6 +13,42 @@ export type MenuPublic = {
   plats: PlatDuJour[];
 };
 
+/** Un plat de la vitrine : tous les restaurants réunis, seulement ce qui est déjà public sur leur page. */
+export type PlatVitrine = Omit<PlatDuJour, "epuise"> & {
+  restaurant: { slug: string; nom: string; logo_url: string | null; quartier: string; ville: string; ouvert: boolean; etat: string };
+};
+type LigneVitrine = {
+  plats: Omit<PlatDuJour, "epuise">;
+  restaurants: { slug: string; nom: string; logo_url: string | null; quartier: string; ville: string; ouverture: string; fermeture: string; prend_commandes: boolean };
+};
+
+/** Les plats au menu aujourd'hui dans les restaurants actifs qui ont choisi d'y apparaître, sans les plats épuisés. */
+export async function vitrine(): Promise<PlatVitrine[]> {
+  const jour = new Date().toISOString().slice(0, 10);
+  const { data, error } = await clientService().from("menu_du_jour")
+    .select("plats!inner(id, nom, description, prix, categorie, photo_url), restaurants!inner(slug, nom, logo_url, quartier, ville, ouverture, fermeture, prend_commandes)")
+    .eq("jour", jour).eq("epuise", false).eq("plats.archive", false)
+    .eq("restaurants.vitrine", true).eq("restaurants.suspendu", false).gt("restaurants.acces_jusqu_au", new Date().toISOString()).limit(1000);
+  if (error) throw new Error("Lecture des plats du jour impossible");
+
+  const parResto = new Map<string, PlatVitrine[]>();
+  for (const { plats: p, restaurants: r } of data as unknown as LigneVitrine[]) {
+    const horaire = estOuvert(r), ouvert = horaire && r.prend_commandes;
+    const etat = !horaire ? `Ouvre à ${heureTexte(r.ouverture)}` : !ouvert ? "En pause" : r.ouverture === r.fermeture ? "Ouvert" : `Ouvert jusqu’à ${heureTexte(r.fermeture)}`;
+    const plat = { ...p, restaurant: { slug: r.slug, nom: r.nom, logo_url: r.logo_url, quartier: r.quartier, ville: r.ville, ouvert, etat } };
+    parResto.set(r.slug, [...(parResto.get(r.slug) ?? []), plat]);
+  }
+  // Les restaurants ouverts d'abord. L'ordre change chaque jour, pour que ce ne soit pas toujours les mêmes en tête.
+  const rang = (slug: string) => [...(slug + jour)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const ordre = { plat: 0, accompagnement: 1, boisson: 2 };
+  const listes = [...parResto.values()]
+    .sort(([a], [b]) => Number(b.restaurant.ouvert) - Number(a.restaurant.ouvert) || rang(a.restaurant.slug) - rang(b.restaurant.slug));
+  listes.forEach((l) => l.sort((a, b) => ordre[a.categorie] - ordre[b.categorie] || Number(!!b.photo_url) - Number(!!a.photo_url) || a.nom.localeCompare(b.nom, "fr")));
+  // Un plat de chaque restaurant à tour de rôle : une longue carte ne cache pas les autres.
+  const tours = Math.max(0, ...listes.map((l) => l.length));
+  return Array.from({ length: tours }, (_, i) => listes.flatMap((l) => l[i] ?? [])).flat();
+}
+
 export const menuPublic = cache(async (slug: string): Promise<MenuPublic | null> => {
   if (!/^[a-z0-9]{3,40}$/.test(slug)) return null;
   const sb = clientService();

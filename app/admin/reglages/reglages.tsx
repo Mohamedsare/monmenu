@@ -14,7 +14,7 @@ export function Reglages({ p }: { p: Parametres }) {
   const e = { ...champs, ...local };
   const c = (k: keyof typeof d, label: string) => <Champ label={label} inputMode="numeric" value={d[k]} erreur={e[k]} onChange={(x) => setD({ ...d, [k]: x.target.value.replace(/[^\d ]/g, "") })} />;
   return <form className="g2" noValidate onSubmit={(x) => { x.preventDefault(); const v = zParametres.safeParse(d); setLocal(v.success ? {} : erreurs(v.error)); if (v.success) envoyer(() => enregistrerParametres(d), () => toast("Réglages enregistrés")); }}>
-    <section className="bloc"><h2 className="mb-[14px]">Formules</h2>{c("prix_mensuel", "Prix mensuel en FCFA")}{c("prix_annuel", "Prix annuel en FCFA")}{c("jours_essai", "Durée de l’essai en jours")}<p className="mu pt">Les restaurants déjà inscrits gardent leur date de fin.</p></section>
-    <section className="bloc"><h2 className="mb-[14px]">Orange Money</h2>{c("numero_orange", "Numéro qui reçoit")}<p className="mu pt">Code affiché aux restaurants</p><p className="ussd mt-1.5 mb-[18px]">*144*10*{d.numero_orange.replace(/\s/g, "")}*<b>montant</b>#</p><button className="btn plein" disabled={envoi}>{envoi ? "Enregistrement…" : "Enregistrer"}</button></section>
+    <section className="bloc"><h2 className="mb-3.5">Formules</h2>{c("prix_mensuel", "Prix mensuel en FCFA")}{c("prix_annuel", "Prix annuel en FCFA")}{c("jours_essai", "Durée de l’essai en jours")}<p className="mu pt">Les restaurants déjà inscrits gardent leur date de fin.</p></section>
+    <section className="bloc"><h2 className="mb-3.5">Orange Money</h2>{c("numero_orange", "Numéro qui reçoit")}<p className="mu pt">Code affiché aux restaurants</p><p className="ussd mt-1.5 mb-4.5">*144*10*{d.numero_orange.replace(/\s/g, "")}*<b>montant</b>#</p><button className="btn plein" disabled={envoi}>{envoi ? "Enregistrement…" : "Enregistrer"}</button></section>
   </form>;
 }

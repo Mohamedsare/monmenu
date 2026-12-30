@@ -25,7 +25,7 @@ export function Panier({ slug, plats, blocage }: { slug: string; plats: PlatDuJo
               </div>
             ))}
             <a className="lien" href={`/${slug}`}>Ajouter un autre plat</a>
-            <div className="tot g mt-[14px] border-t-2 border-encre"><span>Total des plats</span><span className="num">{francs(total)}</span></div>
+            <div className="tot g mt-3.5 border-t-2 border-encre"><span>Total des plats</span><span className="num">{francs(total)}</span></div>
             <p className="mu">La livraison est à régler avec le restaurant. Vous payez à la réception.</p>
           </main>
           <div className="barre">{bloque ? <button className="btn plein" disabled>{blocage ? "Commandes fermées" : "Retirez d’abord le plat indisponible"}</button> : <a className="btn plein" href={`/${slug}/commander`}>Continuer</a>}</div>

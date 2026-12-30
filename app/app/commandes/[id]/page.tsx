@@ -33,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <Copier className="lien mt-1.5 border-0 bg-transparent" texte={lien}>Copier la position pour le livreur</Copier></>
           : <p className="mu">Le nom, le numéro et la position sont effacés 90 jours après la commande.</p>}</section>
     </div><div className="min-w-0">
-      <section className="bloc"><h2>Étiquette du colis</h2><p className="mu pt mb-[14px]">Collez-la, ou écrivez le code au marqueur.</p>
+      <section className="bloc"><h2>Étiquette du colis</h2><p className="mu pt mb-3.5">Collez-la, ou écrivez le code au marqueur.</p>
         <div className="etiq rounded-petit border-2 border-encre bg-white p-4 text-center"><b>{r.nom}</b><div className="font-titre text-[4rem] leading-[1.1] font-extrabold tracking-[.06em]">{c.code}</div><p className="wrap-anywhere">{[c.client_nom, c.client_quartier].filter(Boolean).join(", ")}</p><b className="num">À encaisser : {francs(c.total)}</b></div>
         <Imprimer /></section>
       <Gestes id={c.id} statut={c.statut} large />

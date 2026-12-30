@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
 
-export const titre = localFont({ src: "./polices/bricolage.woff2", weight: "200 800", variable: "--police-titre", display: "swap" });
-export const texte = localFont({ src: "./polices/figtree.woff2", weight: "300 900", variable: "--police-texte", display: "swap" });
+// San Francisco ne peut pas être hébergée (licence Apple) : les iPhone, iPad et Mac utilisent la leur, voir --font-titre et --font-texte dans globals.css.
+// Inter, très proche, la remplace sur les autres appareils.
+export const police = localFont({ src: "./polices/inter.woff2", weight: "400 800", variable: "--police", display: "swap" });

@@ -18,8 +18,8 @@ export default async function Page() {
     <div className="g2">
       <section className="bloc"><h2>Votre lien</h2><p className="mt-2.5 mb-4 font-titre text-[1.25rem] font-bold text-bissap wrap-anywhere">{siteCourt()}/{r.slug}</p>
         <div className="grid gap-2.5"><a className="btn vert" href={`https://wa.me/?text=${encodeURIComponent(`Bonjour, voici notre menu du jour : ${lien}`)}`} target="_blank" rel="noreferrer"><MessageCircle className="ic" />Envoyer sur WhatsApp</a><Copier className="btn sec" texte={lien}><Copy className="ic" />Copier le lien</Copier><a className="btn ligne" href={`/${r.slug}`} target="_blank"><Eye className="ic" />Voir comme un client</a></div>
-        <p className="mu pt mt-[14px]">Le lien ne change jamais. Mettez-le dans votre statut WhatsApp et sur votre page Facebook.</p></section>
-      <section className="bloc text-center"><h2>Code QR</h2><p className="mu pt">À poser sur les tables et au comptoir</p><div className="mx-auto my-4 w-[210px]" role="img" aria-label={`Code QR du lien ${siteCourt()}/${r.slug}`} dangerouslySetInnerHTML={{ __html: svg }} /><Affiche nom={r.nom} lien={lien} court={`${siteCourt()}/${r.slug}`} fichier={r.slug} /></section>
+        <p className="mu pt mt-3.5">Le lien ne change jamais. Mettez-le dans votre statut WhatsApp et sur votre page Facebook.</p></section>
+      <section className="bloc text-center"><h2>Code QR</h2><p className="mu pt">À poser sur les tables et au comptoir</p><div className="mx-auto my-4 w-52.5" role="img" aria-label={`Code QR du lien ${siteCourt()}/${r.slug}`} dangerouslySetInnerHTML={{ __html: svg }} /><Affiche nom={r.nom} lien={lien} court={`${siteCourt()}/${r.slug}`} fichier={r.slug} /></section>
     </div>
   </>;
 }

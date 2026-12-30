@@ -78,6 +78,6 @@ export function BoutonSon() {
     f(); addEventListener(EVT, f); return () => removeEventListener(EVT, f);
   }, []);
   if (actif === null) return null;
-  return actif ? <button className="pt mu flex min-h-11 items-center gap-1.5 border-0 bg-transparent" onClick={() => { reglerSon(false); toast("Son coupé"); }}><BellRing width={18} height={18} />Son activé</button>
-    : <button className="btn sec petit" onClick={async () => { reglerSon(true); await debloquer(); sonner(); }}><BellOff width={18} height={18} />Activer le son</button>;
+  return actif ? <button className="pt mu flex min-h-[44px] items-center gap-1.5 border-0 bg-transparent" onClick={() => { reglerSon(false); toast("Son coupé"); }}><BellRing width="1.125rem" height="1.125rem" />Son activé</button>
+    : <button className="btn sec petit" onClick={async () => { reglerSon(true); await debloquer(); sonner(); }}><BellOff width="1.125rem" height="1.125rem" />Activer le son</button>;
 }

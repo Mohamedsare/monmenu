@@ -17,7 +17,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ c
   const actif = estActif(r), j = joursRestants(r.acces_jusqu_au), essai = r.formule === "essai";
   const historique = !!paiements.length && <section className="bloc"><h2>Paiements</h2>{paiements.map((x) => <div className="fiche rang" key={x.id}><span className="min-w-0 wrap-anywhere"><b>{dateLongue(x.created_at)}</b><br /><span className="mu pt">{x.transaction_id}{x.motif_refus && <><br />Motif : {x.motif_refus}</>}</span></span><span className="flex-none text-right"><b className="num">{francs(x.montant)}</b><br /><span className={`st ${ETAT[x.statut][0]}`}>{ETAT[x.statut][1]}</span></span></div>)}</section>;
 
-  if (attente) return <div className="max-w-[560px]"><h1 className="mb-[18px]">Paiement en vérification</h1>
+  if (attente) return <div className="max-w-[560px]"><h1 className="mb-4.5">Paiement en vérification</h1>
     <section className="bloc"><ul className="etapes mt-1.5"><li className="fait"><b>Identifiant reçu</b><p className="mu wrap-anywhere">{attente.transaction_id}</p></li><li className="ici"><b>Vérification par MonMenu</b><p className="mu">Vous serez prévenu ici dès que c’est fait.</p></li><li className="pb-0!"><b>Abonnement {FORMULES[attente.formule].toLowerCase()} activé</b></li></ul></section>
     {!actif && <p className="mu mb-3">Votre menu reste fermé jusqu’à la validation.</p>}
     <p className="mu">Une erreur dans l’identifiant ?</p><Link className="lien" href="/app/abonnement/payer">Le corriger</Link></div>;

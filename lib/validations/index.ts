@@ -33,7 +33,7 @@ export const zPlat = z.object({
 const zHeure = z.string().regex(/^\d\d:\d\d/, "Choisissez une heure.");
 export const zReglages = z.object({
   nom: zNomRestaurant, telephone: zTelephone, quartier: zQuartier, ville: texte(2, 60, "Écrivez la ville."),
-  ouverture: zHeure, fermeture: zHeure, prend_commandes: z.boolean(), logo_url: z.string().url().nullable(),
+  ouverture: zHeure, fermeture: zHeure, prend_commandes: z.boolean(), vitrine: z.boolean(), logo_url: z.string().url().nullable(),
 });
 
 export const zClient = z.object({

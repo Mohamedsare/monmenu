@@ -25,7 +25,7 @@ export function Formulaire({ site }: { site: string }) {
       if (v.success) envoyer(() => inscrire(d));
     }}>
       <Champ label="Nom du restaurant" value={d.nom} maxLength={60} autoComplete="organization" erreur={e.nom} onChange={(x) => setD({ ...d, nom: x.target.value })} />
-      {lien && <p className="pt mu -mt-2.5 mb-[18px]" aria-live="polite">Votre lien : <b className="text-bissap wrap-anywhere">{site}/{lien}</b></p>}
+      {lien && <p className="pt mu -mt-2.5 mb-4.5" aria-live="polite">Votre lien : <b className="text-bissap wrap-anywhere">{site}/{lien}</b></p>}
       <ChampTelephone value={d.telephone} erreur={e.telephone} onChange={(telephone) => setD({ ...d, telephone })} />
       <Champ label="Mot de passe" type="password" autoComplete="new-password" value={d.motdepasse} erreur={e.motdepasse} aide="8 caractères au minimum" onChange={(x) => setD({ ...d, motdepasse: x.target.value })} />
       <button className="btn plein" disabled={envoi}>{envoi ? "Création…" : "Continuer"}</button>

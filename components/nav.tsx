@@ -26,6 +26,6 @@ export function Onglets({ admin = false, nb }: { admin?: boolean; nb: number }) 
   const plus = ["/app/plus", "/app/partager", "/app/abonnement", "/app/reglages"].some((x) => c.startsWith(x));
   return <nav className="onglets" aria-label="Navigation">{liens.map(({ h, t, I, bad }) => {
     const on = h === "/app/plus" ? plus : actif(c, h);
-    return <Link key={h} href={h} className={on ? "on" : ""} aria-current={on ? "page" : undefined}><I width={24} height={24} />{t}{bad && nb > 0 && <span className="bad">{nb}<span className="sr-only"> à traiter</span></span>}</Link>;
+    return <Link key={h} href={h} className={on ? "on" : ""} aria-current={on ? "page" : undefined}><I width="1.5rem" height="1.5rem" />{t}{bad && nb > 0 && <span className="bad">{nb}<span className="sr-only"> à traiter</span></span>}</Link>;
   })}</nav>;
 }

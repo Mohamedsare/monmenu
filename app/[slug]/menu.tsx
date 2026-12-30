@@ -31,7 +31,7 @@ export function Menu({ slug, nom, plats, blocage }: { slug: string; nom: string;
           <ul className="plats">
             {plats.filter((p) => !cat || p.categorie === cat).map((p, i) => (
               <li key={p.id} className={p.epuise ? "plat epuise" : "plat"}>
-                <div className="min-w-0"><h3 className="wrap-anywhere"><button className="min-h-11 border-0 bg-transparent p-0 text-left font-[inherit] tracking-[inherit] -my-2" onClick={() => ouvrir(p)}>{p.nom}</button></h3>
+                <div className="min-w-0"><h3 className="wrap-anywhere"><button className="min-h-[44px] border-0 bg-transparent p-0 text-left font-[inherit] tracking-[inherit] -my-2" onClick={() => ouvrir(p)}>{p.nom}</button></h3>
                   <p className="mu wrap-anywhere line-clamp-3">{p.description}</p><span className="prix">{francs(p.prix)}</span></div>
                 <div className="img">
                   <button className="border-0 bg-transparent p-0" onClick={() => ouvrir(p)} tabIndex={-1} aria-hidden="true"><PhotoPlat url={p.photo_url} taille={112} prioritaire={i < 3} className="rounded-moyen!" /></button>
@@ -65,9 +65,9 @@ function Fiche({ plat, resto, fermer, ajouter }: { plat: PlatDuJour; resto: stri
     <dialog ref={ref} className="panneau" aria-label={plat.nom} onCancel={(e) => { e.preventDefault(); fermer(); }} onClick={(e) => e.target === ref.current && fermer()}>
       <header className="retour"><button className="rond" onClick={fermer} aria-label="Retour au menu"><ArrowLeft className="ic" /></button><h1>{resto}</h1></header>
       <div className="etroit">
-        <div className="mb-[18px] aspect-4/3 overflow-hidden rounded-grand"><PhotoPlat url={plat.photo_url} taille={640} tout alt={plat.nom} prioritaire /></div>
+        <div className="mb-4.5 aspect-4/3 overflow-hidden rounded-grand"><PhotoPlat url={plat.photo_url} taille={640} tout alt={plat.nom} prioritaire /></div>
         <div className="rang items-start!"><h2 className="text-[1.625rem] wrap-anywhere">{plat.nom}</h2><span className="prix text-[1.375rem]!">{francs(plat.prix)}</span></div>
-        <p className="mu mt-2 mb-[22px] wrap-anywhere">{plat.description}</p>
+        <p className="mu mt-2 mb-5.5 wrap-anywhere">{plat.description}</p>
         {!plat.epuise && <div className="champ"><label htmlFor="precision">Une précision pour la cuisine ? (facultatif)</label><textarea id="precision" maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Exemple : sans piment" /></div>}
       </div>
       <div className="barre">{plat.epuise ? <p className="text-center"><span className="st ann">Épuisé</span></p>

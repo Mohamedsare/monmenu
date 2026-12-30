@@ -4,7 +4,7 @@ import { useState } from "react";
 import { francs, nombre } from "@/lib/format";
 import type { Barre } from "./recharts";
 
-const attente = (h: number) => function Attente() { return <div className="attente" style={{ height: h }} />; };
+const attente = (h: number) => function Attente() { return <div className="attente" style={{ height: `${h / 16}rem` }} />; };
 const Courbe = dynamic(() => import("./recharts").then((m) => m.Courbe), { ssr: false, loading: attente(230) });
 const Histogramme = dynamic(() => import("./recharts").then((m) => m.Histogramme), { ssr: false, loading: attente(210) });
 const Rond = dynamic(() => import("./recharts").then((m) => m.Rond), { ssr: false, loading: attente(136) });

@@ -58,9 +58,9 @@ export function ChoixPhoto({ restaurant, url, onChange, logo = false }: { restau
       </div>{entree}</div>
   );
   return (
-    <div className="mb-[18px]">
-      <button type="button" disabled={envoi} onClick={() => champ.current?.click()} className="btn ligne plein min-h-[150px] flex-col overflow-hidden border-2 border-dashed border-[#B9A5B0] p-0 shadow-none!">
-        {src && !envoi ? <img src={src} alt="Photo du plat" className="h-[220px] w-full object-cover" /> : <><Camera width={32} height={32} />{envoi ? "Envoi de la photo…" : "Prendre ou choisir une photo"}</>}
+    <div className="mb-4.5">
+      <button type="button" disabled={envoi} onClick={() => champ.current?.click()} className="btn ligne plein min-h-37.5 flex-col overflow-hidden border-2 border-dashed border-[#B9A5B0] p-0 shadow-none!">
+        {src && !envoi ? <img src={src} alt="Photo du plat" className="h-55 w-full object-cover" /> : <><Camera width="2rem" height="2rem" />{envoi ? "Envoi de la photo…" : "Prendre ou choisir une photo"}</>}
       </button>
       {src && !envoi && <button type="button" className="lien border-0 bg-transparent" onClick={() => champ.current?.click()}>Changer la photo</button>}
       {entree}

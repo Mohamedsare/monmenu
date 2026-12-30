@@ -27,7 +27,7 @@ async function voir(page: Page, nom: string) {
 const aller = async (page: Page, url: string, nom: string) => { await page.goto(url); await voir(page, nom); };
 
 test("écrans publics", async ({ page }) => {
-  for (const [u, n] of [["/", "public-01-accueil"], ["/inscription", "public-02-inscription"], ["/connexion", "public-04-connexion"], ["/motdepasse", "public-05-mot-de-passe"], ["/confidentialite", "public-06-confidentialite"], ["/nexistepas", "client-10-introuvable"]]) await aller(page, u, n);
+  for (const [u, n] of [["/", "public-01-accueil"], ["/inscription", "public-02-inscription"], ["/connexion", "public-04-connexion"], ["/motdepasse", "public-05-mot-de-passe"], ["/confidentialite", "public-06-confidentialite"], ["/plats-du-jour", "public-07-plats-du-jour"], ["/nexistepas", "client-10-introuvable"]]) await aller(page, u, n);
 });
 
 test("écrans du client", async ({ page, context }) => {

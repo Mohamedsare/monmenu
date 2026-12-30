@@ -66,7 +66,7 @@ export default async function Accueil() {
         <Camembert pourcent centre={court(total7)} sous="FCFA" vide="Vos ventes apparaîtront après la première commande expédiée." d={[{ nom: "Plats", v: cat("plat") }, { nom: "Boissons", v: cat("boisson") }, { nom: "À côté", v: cat("accompagnement") }]} /></section>
       <section className="bloc s6"><h2>Commandes par heure</h2><p className="mu pt">Aujourd’hui</p><Graphique type="barres" titre="Commandes par heure" u="commande" d={heuresUtiles(s.heures_nb, r)} vide="Aucune commande aujourd’hui." /></section>
       <section className="bloc s6"><h2>Plats les plus vendus</h2><p className="mu pt mb-1.5">7 jours</p>
-        {s.top.length ? s.top.map((p) => <div className="lg py-[9px]!" key={p.nom}><PhotoPlat url={p.photo} taille={60} /><div className="m"><div className="rang"><b className="wrap-anywhere">{p.nom}</b><span className="num">{p.n}</span></div><div className="mt-1.5 h-2 rounded bg-bissap-clair"><div className="h-2 rounded bg-bissap" style={{ width: `${(p.n / max) * 100}%` }} /></div></div></div>)
+        {s.top.length ? s.top.map((p) => <div className="lg py-2.25!" key={p.nom}><PhotoPlat url={p.photo} taille={60} /><div className="m"><div className="rang"><b className="wrap-anywhere">{p.nom}</b><span className="num">{p.n}</span></div><div className="mt-1.5 h-2 rounded bg-bissap-clair"><div className="h-2 rounded bg-bissap" style={{ width: `${(p.n / max) * 100}%` }} /></div></div></div>)
           : <p className="mu py-10 text-center">Aucune vente sur 7 jours.</p>}</section>
     </div>
   </>;
